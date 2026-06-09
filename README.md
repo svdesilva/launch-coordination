@@ -1,6 +1,6 @@
 # Launch coordination
 
-Templates I reuse when a launch stops being “a release ticket” and becomes a **cross-functional coordination problem**: experiments, customer promises, postmortems, and who owns what when the pager fires.
+Templates for when a launch stops being “a release ticket” and becomes a **cross-functional coordination problem**: experiments, customer promises, postmortems, and who owns what when the pager fires.
 
 Everything here is **generic** (no customer names). Copy into your internal wiki or adapt for GitHub issues.
 
