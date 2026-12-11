@@ -15,6 +15,7 @@ Everything here is **generic** (no customer names). Copy into your internal wiki
 | [`templates/postmortem.md`](templates/postmortem.md) | Timeline, root causes, action items with owners. |
 | [`templates/raci-launch.md`](templates/raci-launch.md) | Minimal RACI for eng / design / PM / support / legal touchpoints. |
 | [`templates/stakeholder-comms.md`](templates/stakeholder-comms.md) | Exec update skeleton: decision, tradeoff, what we are **not** doing. |
+| [`templates/ai-launch-readiness.md`](templates/ai-launch-readiness.md) | AI feature checklist: what the agent may do, whether it is good enough to ship, and whether people keep using it. |
 
 ---
 

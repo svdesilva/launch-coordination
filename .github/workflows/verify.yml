@@ -20,3 +20,4 @@ jobs:
           test -f templates/postmortem.md
           test -f templates/raci-launch.md
           test -f templates/stakeholder-comms.md
+          test -f templates/ai-launch-readiness.md
