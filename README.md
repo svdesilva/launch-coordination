@@ -27,6 +27,16 @@ Everything here is **generic** (no customer names). Copy into your internal wiki
 
 ---
 
+## Worked examples
+
+Filled-in templates for **fictional** products, to show the level of detail each section expects.
+
+| Path | Shows |
+|------|-------|
+| [`examples/ai-launch-readiness-example.md`](examples/ai-launch-readiness-example.md) | AI launch readiness for an invented refund assistant: tool rules, eval results against a baseline, and a decision to ship in one language while holding others. |
+
+---
+
 ## License
 
 MIT.
