@@ -17,6 +17,7 @@ Everything here is **generic** (no customer names). Copy into your internal wiki
 | [`templates/stakeholder-comms.md`](templates/stakeholder-comms.md) | Exec update skeleton: decision, tradeoff, what we are **not** doing. |
 | [`templates/ai-launch-readiness.md`](templates/ai-launch-readiness.md) | AI feature checklist: what the agent may do, whether it is good enough to ship, and whether people keep using it. |
 | [`templates/deprecation-plan.md`](templates/deprecation-plan.md) | Removing a feature or API version: who is affected, runway, migration path, exceptions, go/no-go for removal. |
+| [`templates/launch-day-runbook.md`](templates/launch-day-runbook.md) | The day itself: T-minus timeline, go/no-go criteria, flag ramp, monitoring thresholds, rollback procedure, comms triggers, T+1h / T+24h / T+7d checkpoints. |
 
 ---
 
