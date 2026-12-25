@@ -34,6 +34,7 @@ Filled-in templates for **fictional** products, to show the level of detail each
 | Path | Shows |
 |------|-------|
 | [`examples/ai-launch-readiness-example.md`](examples/ai-launch-readiness-example.md) | AI launch readiness for an invented refund assistant: tool rules, eval results against a baseline, and a decision to ship in one language while holding others. |
+| [`examples/postmortem-example.md`](examples/postmortem-example.md) | Postmortem for an invented pricing incident: a UTC timeline with sources, a fail-open root cause with contributing factors, and action items with owners and dates. |
 
 ---
 
