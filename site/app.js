@@ -13,7 +13,7 @@ function wireTheme() {
   const sync = () => {
     const dark = document.documentElement.dataset.theme !== "light";
     btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = dark ? "#0d0c0b" : "#f4f2ec";
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = dark ? "#03031a" : "#f3f1ee";
   };
   btn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
