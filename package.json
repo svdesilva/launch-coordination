@@ -1,0 +1,14 @@
+{
+  "name": "launch-coordination",
+  "private": true,
+  "description": "Launch coordination templates, with a browser template studio.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "site:build": "node scripts/build-templates.mjs",
+    "test": "node --test"
+  }
+}
