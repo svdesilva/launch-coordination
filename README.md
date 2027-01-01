@@ -4,7 +4,7 @@ Templates for when a launch stops being “a release ticket” and becomes a **c
 
 Everything here is **generic** (no customer names). Copy into your internal wiki or adapt for GitHub issues.
 
-**Fill them in your browser:** [svdesilva-launch-kit.netlify.app](https://svdesilva-launch-kit.netlify.app/) (suggested address; see [Website](#website)). Pick a template, answer its fields, and copy clean Markdown. Drafts stay in your browser.
+**Fill them in your browser:** [launch-coordination.netlify.app](https://launch-coordination.netlify.app/) (suggested address; see [Website](#website)). Pick a template, answer its fields, and copy clean Markdown. Drafts stay in your browser.
 
 ---
 
