@@ -4,6 +4,8 @@ Templates for when a launch stops being “a release ticket” and becomes a **c
 
 Everything here is **generic** (no customer names). Copy into your internal wiki or adapt for GitHub issues.
 
+**Fill them in your browser:** [svdesilva-launch-kit.netlify.app](https://svdesilva-launch-kit.netlify.app/) (suggested address; see [Website](#website)). Pick a template, answer its fields, and copy clean Markdown. Drafts stay in your browser.
+
 ---
 
 ## What’s inside
@@ -24,6 +26,32 @@ Everything here is **generic** (no customer names). Copy into your internal wiki
 1. Fork or copy a template into a ticket / doc system.
 2. Delete sections you do not need; **do not** leave empty boilerplate in customer-facing comms.
 3. Link the filled doc from the release issue / incident thread.
+
+---
+
+## Website
+
+The template studio in [`site/`](site) generates a form from each template's headings, labelled lines, checklists, empty bullets and tables, shows a live preview, and exports Markdown. Leaving a field blank keeps the template's wording, so an untouched export is the template itself. Answers are saved per template in the browser's local storage; nothing is sent anywhere.
+
+Its only build step parses `templates/*.md` into `site/templates.json`, so the site always matches the templates here. With Node 20 or later:
+
+```sh
+npm run site:build                # writes site/templates.json
+python3 -m http.server -d site 8000
+npm test                          # parser, export round trip and drafts
+```
+
+Netlify builds and deploys it using [`netlify.toml`](netlify.toml) (build command `node scripts/build-templates.mjs`, publish directory `site`). There are no dependencies to install. The address above is the suggested Netlify site name and may differ if that name is taken.
+
+### Writing a template the studio understands
+
+- `**Label:**` lines become fields; `**Label:** a | b | c` becomes a choice.
+- `` `<placeholder>` `` and `__` inside a sentence become blanks in that sentence.
+- `- [ ]` lines become checkboxes with a note.
+- Runs of empty bullets (`- ` or `1. `) become a list answer.
+- Empty table cells become inputs; a table with an all-empty row lets people add rows.
+- A question on its own line becomes a prompt the answer replaces.
+- List every template in the table above; a test checks it.
 
 ---
 
