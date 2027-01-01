@@ -1,0 +1,4 @@
+# Built by scripts/build-templates.mjs (Netlify runs it on every deploy).
+/site/templates.json
+node_modules/
+.DS_Store
