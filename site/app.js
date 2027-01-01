@@ -13,7 +13,7 @@ function wireTheme() {
   const sync = () => {
     const dark = document.documentElement.dataset.theme !== "light";
     btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#13110e" : "#f6f1e8";
+    for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = dark ? "#0d0c0b" : "#f4f2ec";
   };
   btn.addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
@@ -64,11 +64,11 @@ function fieldHtml(it) {
       const control = long
         ? `<textarea id="${uid(it.id)}" data-key="${attr(it.id)}" rows="2" placeholder="${attr(it.hint)}">${esc(val(it.id))}</textarea>`
         : `<input id="${uid(it.id)}" data-key="${attr(it.id)}" type="text" value="${attr(val(it.id))}" placeholder="${attr(it.hint)}">`;
-      return `<div class="field"><label for="${uid(it.id)}">${esc(it.label)}</label>${control}</div>`;
+      return `<div class="frow"><label for="${uid(it.id)}">${esc(it.label)}</label>${control}</div>`;
     }
     case "choice": {
       const opts = it.options.map((o) => `<option${val(it.id) === o ? " selected" : ""}>${esc(o)}</option>`).join("");
-      return `<div class="field"><label for="${uid(it.id)}">${esc(it.label)}</label><select id="${uid(it.id)}" data-key="${attr(it.id)}"><option value="">Not decided</option>${opts}</select></div>`;
+      return `<div class="frow"><label for="${uid(it.id)}">${esc(it.label)}</label><select id="${uid(it.id)}" data-key="${attr(it.id)}"><option value="">Not decided</option>${opts}</select></div>`;
     }
     case "inline": {
       const sentence = it.parts
@@ -80,7 +80,7 @@ function fieldHtml(it) {
           return `<input class="blank" data-key="${attr(p.id)}" type="text" value="${attr(v)}" placeholder="${attr(ph)}" aria-label="${attr(it.label ? `${it.label}: ${p.label}` : p.label)}" size="${Math.max(6, Math.min(28, (v || ph).length + 2))}">`;
         })
         .join("");
-      return `<div class="field">${it.label ? `<p class="label">${esc(it.label)}</p>` : ""}<p class="sentence">${sentence}</p></div>`;
+      return `<div class="frow">${it.label ? `<p class="label">${esc(it.label)}</p>` : ""}<p class="sentence">${sentence}</p></div>`;
     }
     case "check": {
       const on = state.values[it.id] === true;
@@ -91,9 +91,9 @@ function fieldHtml(it) {
       </div>`;
     }
     case "list":
-      return `<div class="field"><label for="${uid(it.id)}"><span class="sr">${esc(it.label)}, </span><span class="hint-inline">One per line</span></label><textarea id="${uid(it.id)}" data-key="${attr(it.id)}" rows="${Math.max(3, it.count + 1)}">${esc(val(it.id))}</textarea></div>`;
+      return `<div class="frow"><label for="${uid(it.id)}"><span class="sr">${esc(it.label)}, </span><span class="hint-inline">One per line</span></label><textarea id="${uid(it.id)}" data-key="${attr(it.id)}" rows="${Math.max(3, it.count + 1)}">${esc(val(it.id))}</textarea></div>`;
     case "prompt":
-      return `<div class="field"><label class="sr" for="${uid(it.id)}">${esc(it.label)}</label><textarea id="${uid(it.id)}" data-key="${attr(it.id)}" rows="3" placeholder="${attr(it.hint)}">${esc(val(it.id))}</textarea></div>`;
+      return `<div class="frow"><label class="sr" for="${uid(it.id)}">${esc(it.label)}</label><textarea id="${uid(it.id)}" data-key="${attr(it.id)}" rows="3" placeholder="${attr(it.hint)}">${esc(val(it.id))}</textarea></div>`;
     case "table": {
       const rows = tableRows(it, state.values);
       const body = rows
@@ -113,7 +113,7 @@ function fieldHtml(it) {
         })
         .join("");
       const add = it.addable ? `<button type="button" class="link add-row" data-add="${attr(it.id)}">+ Add a row</button>` : "";
-      return `<div class="field table-field"><div class="grid-wrap"><table class="grid"><thead><tr>${it.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>${add}</div>`;
+      return `<div class="frow table-field"><div class="grid-wrap"><table class="grid"><thead><tr>${it.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>${add}</div>`;
     }
     default:
       return "";
