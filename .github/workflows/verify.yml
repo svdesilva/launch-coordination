@@ -21,3 +21,16 @@ jobs:
           test -f templates/raci-launch.md
           test -f templates/stakeholder-comms.md
           test -f templates/ai-launch-readiness.md
+
+  site:
+    name: Template studio builds and tests pass
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the parser, Markdown export and drafts
+        run: npm test
+      - name: Build site/templates.json
+        run: npm run site:build
