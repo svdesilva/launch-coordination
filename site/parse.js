@@ -191,7 +191,7 @@ export function fieldsOf(model) {
   const out = [];
   for (const it of model.items) {
     if (it.kind === "inline") for (const p of it.parts) typeof p !== "string" && out.push({ id: p.id, kind: "blank", label: p.label });
-    else if (["text", "choice", "check", "list", "prompt", "table"].includes(it.kind)) out.push({ id: it.id, kind: it.kind, label: it.label ?? it.text });
+    else if (["text", "choice", "check", "list", "prompt", "table"].includes(it.kind) && answerable(it)) out.push({ id: it.id, kind: it.kind, label: it.label ?? it.text });
   }
   return out;
 }
@@ -218,6 +218,11 @@ export function isAnswered(item, values) {
   }
 }
 
+/** A table with no empty cell and no row to add is reference text, not a question. */
+function answerable(item) {
+  return item.kind !== "table" || item.addable || item.rows.some((r) => r.cells.some((c) => c.edit));
+}
+
 /** Count answered fields, for progress. */
 export function progress(model, values = {}) {
   let total = 0;
@@ -225,7 +230,7 @@ export function progress(model, values = {}) {
   for (const it of model.items) {
     if (it.kind === "inline") {
       for (const p of it.parts) if (typeof p !== "string") { total++; if (filled(values[p.id])) done++; }
-    } else if (it.kind !== "static") {
+    } else if (it.kind !== "static" && answerable(it)) {
       total++;
       if (isAnswered(it, values)) done++;
     }
