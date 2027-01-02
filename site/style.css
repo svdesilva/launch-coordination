@@ -1,5 +1,32 @@
 /* launch-coordination template studio, on the SdS system (sds.css).
    Glass panels hold the form; the preview is a sheet of paper, set like a printed document. */
+/* Site hue: tangerine. Every SdS site shares sds.css; each one tints the paper, glass,
+   halo, accent and its field of light with a hue of its own, so the sites stand apart. */
+:root {
+  --paper: #100b1e;
+  --paper-2: #191329;
+  --rule: #33293f;
+  --accent: #ffa070;
+  --accent-soft: rgba(255, 160, 112, 0.14);
+  --focus: rgba(255, 160, 112, 0.6);
+  --halo-1: rgba(255, 160, 112, 0.14);
+  --halo-2: rgba(255, 160, 112, 0.07);
+  --glass-bg: linear-gradient(180deg, rgba(255, 203, 176, 0.075), rgba(255, 160, 112, 0.03));
+  --glass-border: rgba(255, 208, 184, 0.12);
+  --field-base: 255,225,209;
+  --field-rose: 255,160,112;
+}
+:root[data-theme="light"] {
+  --paper: #efe9e4;
+  --paper-2: #f9f5f1;
+  --accent: #9e4512;
+  --accent-soft: rgba(158, 69, 18, 0.1);
+  --focus: rgba(158, 69, 18, 0.5);
+  --halo-1: rgba(158, 69, 18, 0.1);
+  --halo-2: rgba(158, 69, 18, 0.05);
+  --field-base: 70,34,29;
+  --field-rose: 158,69,18;
+}
 
 html { scroll-padding-top: 76px; }
 body { overflow-x: hidden; }
