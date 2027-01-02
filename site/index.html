@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Launch template studio · launch coordination</title>
+<meta name="description" content="Fill in launch templates in your browser: experiment brief, customer impact one-pager, postmortem, RACI, stakeholder update and AI launch readiness. Copy clean Markdown. Nothing leaves your browser.">
+<meta name="theme-color" content="#03031a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f1ee" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Launch template studio">
+<meta property="og:description" content="Pick a launch template, fill in its fields, and copy clean Markdown. Drafts stay in your browser.">
+<meta property="og:site_name" content="launch coordination">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="templates.json" as="fetch" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%230a0a24%22/%3E%3Ctext x=%2216%22 y=%2221%22 text-anchor=%22middle%22 font-family=%22ui-serif,New York,Georgia,serif%22 font-size=%2214%22 font-weight=%22500%22 fill=%22%23f5f5f7%22%3ES%3Ctspan font-style=%22italic%22 fill=%22%23e0a590%22%3Ed%3C/tspan%3ES%3C/text%3E%3C/svg%3E">
+<script>
+  // Apply the saved theme before first paint (dark unless the visitor chose light).
+  try { const t = localStorage.getItem("launch-kit-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch {}
+</script>
+<link rel="stylesheet" href="sds.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#studio">Skip to the studio</a>
+
+<header class="sds-header">
+  <div class="wrap">
+    <a class="monogram" href="https://sandeshdesilva.com" aria-label="Sandesh de Silva">S<em>d</em>S</a>
+    <span class="slash" aria-hidden="true">/</span>
+    <a class="project" href="https://github.com/svdesilva/launch-coordination">launch-coordination</a>
+    <nav class="sds-nav" aria-label="Site">
+      <button type="button" class="link-btn hide-sm" data-open="how-dialog">How it works</button>
+      <a href="https://github.com/svdesilva/launch-coordination">GitHub</a>
+      <button type="button" class="theme-toggle" id="theme" aria-label="Switch to light mode" title="Light or dark">
+        <span class="sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></span>
+      <span class="moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="currentColor"/></svg></span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Template studio</p>
+    <h1>Launch with the <em>paperwork</em> done<span class="stop">.</span></h1>
+    <p class="lede">I keep six templates for the moments a launch stops being a ticket: experiments, customer impact, postmortems, ownership, stakeholder updates, AI readiness. Pick one, answer its fields, copy clean Markdown. Drafts stay in this browser.</p>
+  </section>
+
+  <nav class="picker" aria-label="Templates">
+    <p class="nav-label" id="picker-label">Choose a template</p>
+    <div class="cards" id="cards" role="list" aria-labelledby="picker-label"></div>
+  </nav>
+
+  <div class="view-switch seg" role="group" aria-label="Show">
+    <button type="button" class="seg-btn" data-view="form" aria-pressed="true">Fill in</button>
+    <button type="button" class="seg-btn" data-view="preview" aria-pressed="false">Preview</button>
+  </div>
+
+  <div class="studio" id="studio" data-view="form">
+    <section class="card glass form-card" aria-labelledby="form-title">
+      <div class="form-head">
+        <div>
+          <p class="kicker" id="form-file">templates/…</p>
+          <h2 class="form-title" id="form-title">Loading templates…</h2>
+        </div>
+        <button type="button" class="btn sm ghost" id="clear" disabled>Clear draft</button>
+      </div>
+      <div class="meter" aria-hidden="true"><span id="meter-bar"></span></div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <form id="form" class="form" autocomplete="off" novalidate></form>
+    </section>
+
+    <section class="card glass preview-card" aria-labelledby="preview-h">
+      <div class="preview-head">
+        <h2 class="h" id="preview-h">Preview</h2>
+        <div class="seg" role="group" aria-label="Preview as">
+          <button type="button" class="seg-btn" data-format="rendered" aria-pressed="true">Rendered</button>
+          <button type="button" class="seg-btn" data-format="markdown" aria-pressed="false">Markdown</button>
+        </div>
+      </div>
+      <div class="preview sheet prose" id="preview" tabindex="0" aria-label="Rendered preview"></div>
+      <pre class="source" id="source" tabindex="0" aria-label="Markdown" hidden></pre>
+      <div class="actions">
+        <button type="button" class="btn sm primary" id="copy">Copy as Markdown</button>
+        <button type="button" class="btn sm" id="download">Download .md</button>
+      </div>
+      <p class="privacy">Nothing leaves your browser. Drafts are kept in this browser's local storage until you clear them.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="sds-footer">
+  <div class="wrap">
+    <a class="sig" href="https://sandeshdesilva.com">Sandesh <em>de</em> Silva<span class="stop">.</span></a>
+    <a href="https://github.com/svdesilva/launch-coordination">GitHub</a>
+    <a href="https://celesta-studio.netlify.app">celesta</a>
+    <a href="https://tryvelvetrope.netlify.app">velvetrope</a>
+    <a href="https://trylapse.netlify.app">lapse</a>
+    <span class="route">VIE → ATL SFO OXF</span>
+    <span class="note">The studio reads its templates straight from the repository, so it always matches.</span>
+  </div>
+</footer>
+
+<dialog class="modal glass" id="how-dialog" aria-labelledby="how-h">
+  <form method="dialog" class="modal-head">
+    <h2 id="how-h">How it works<span class="stop">.</span></h2>
+    <button class="x" aria-label="Close">✕</button>
+  </form>
+  <div class="modal-body prose">
+    <ol class="how">
+      <li><strong>Pick a template.</strong> Each one is a Markdown file in the repository. The form is generated from its headings, labelled lines, checklists, empty bullets and tables.</li>
+      <li><strong>Fill in what applies.</strong> The preview updates as you type. Anything you leave blank keeps the template's wording, so you can see what is still open.</li>
+      <li><strong>Take it with you.</strong> Copy the Markdown into a doc, a ticket or a pull request, or download it as a file.</li>
+    </ol>
+    <p class="hint">Your answers are saved as you type, in this browser only (local storage), one draft per template. There is no server, no analytics and no account. Clear a draft with <em>Clear draft</em>.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script type="module" src="app.js"></script>
+<script src="sds-field.js" defer></script>
+</body>
+</html>
