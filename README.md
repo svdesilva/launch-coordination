@@ -31,6 +31,16 @@ Everything here is **generic** (no customer names). Copy into your internal wiki
 
 ---
 
+## Worked examples
+
+Filled-in templates for **fictional** products, to show the level of detail each section expects.
+
+| Path | Shows |
+|------|-------|
+| [`examples/ai-launch-readiness-example.md`](examples/ai-launch-readiness-example.md) | AI launch readiness for an invented refund assistant: tool rules, eval results against a baseline, and a decision to ship in one language while holding others. |
+
+---
+
 ## Website
 
 The template studio in [`site/`](site) generates a form from each template's headings, labelled lines, checklists, empty bullets and tables, shows a live preview, and exports Markdown. Leaving a field blank keeps the template's wording, so an untouched export is the template itself. Answers are saved per template in the browser's local storage; nothing is sent anywhere.
