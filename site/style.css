@@ -1,31 +1,45 @@
 /* launch-coordination template studio, on the SdS system (sds.css).
    Glass panels hold the form; the preview is a sheet of paper, set like a printed document. */
-/* Site hue: tangerine. Every SdS site shares sds.css; each one tints the paper, glass,
-   halo, accent and its field of light with a hue of its own, so the sites stand apart. */
+/* Site hue: tangerine. Every SdS site shares sds.css; each one floods its background
+   gradient, paper, glass, accent and field of light with a hue of its own (plus a
+   neighbouring hue for depth), so the sites stand apart at a glance. */
 :root {
-  --paper: #100b1e;
-  --paper-2: #191329;
-  --rule: #33293f;
-  --accent: #ffa070;
-  --accent-soft: rgba(255, 160, 112, 0.14);
-  --focus: rgba(255, 160, 112, 0.6);
-  --halo-1: rgba(255, 160, 112, 0.14);
-  --halo-2: rgba(255, 160, 112, 0.07);
-  --glass-bg: linear-gradient(180deg, rgba(255, 203, 176, 0.075), rgba(255, 160, 112, 0.03));
-  --glass-border: rgba(255, 208, 184, 0.12);
-  --field-base: 255,225,209;
+  --paper: #1f1423;
+  --paper-2: #2a1e2e;
+  --rule: #453444;
+  --muted: #cac3ce;
+  --accent: #ffb58f;
+  --accent-soft: rgba(255, 181, 143, 0.16);
+  --focus: rgba(255, 181, 143, 0.6);
+  --halo-1: rgba(255, 160, 112, 0.36);
+  --halo-2: rgba(255, 112, 135, 0.24);
+  --halo-3: rgba(255, 160, 112, 0.16);
+  --glass-bg: linear-gradient(180deg, rgba(255, 198, 169, 0.09), rgba(255, 160, 112, 0.04));
+  --glass-border: rgba(255, 203, 176, 0.16);
+  --field-base: 255,215,195;
   --field-rose: 255,160,112;
 }
 :root[data-theme="light"] {
-  --paper: #efe9e4;
-  --paper-2: #f9f5f1;
-  --accent: #9e4512;
-  --accent-soft: rgba(158, 69, 18, 0.1);
-  --focus: rgba(158, 69, 18, 0.5);
-  --halo-1: rgba(158, 69, 18, 0.1);
-  --halo-2: rgba(158, 69, 18, 0.05);
-  --field-base: 70,34,29;
+  --paper: #eae0d8;
+  --paper-2: #f6f1ec;
+  --muted: #544c4a;
+  --accent: #7e370e;
+  --accent-soft: rgba(126, 55, 14, 0.12);
+  --focus: rgba(126, 55, 14, 0.5);
+  --halo-1: rgba(158, 69, 18, 0.24);
+  --halo-2: rgba(158, 18, 37, 0.16);
+  --halo-3: rgba(158, 69, 18, 0.1);
+  --field-base: 84,40,27;
   --field-rose: 158,69,18;
+}
+/* The light behind the glass fills the whole viewport, not just the top. */
+body::before {
+  inset: 0;
+  height: auto;
+  background:
+    radial-gradient(75% 60% at 88% -5%, var(--halo-1), transparent 72%),
+    radial-gradient(60% 55% at -5% 35%, var(--halo-2), transparent 70%),
+    radial-gradient(80% 60% at 60% 110%, var(--halo-3), transparent 72%);
 }
 
 html { scroll-padding-top: 76px; }
